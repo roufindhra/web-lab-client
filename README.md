@@ -1,92 +1,127 @@
-# Lab SGG Client — Situs Publik
+# Lab SGG Client — Situs Publik dan Portal Mahasiswa
 
 **Proyek:** Lab SGG Client
-**Versi:** 1.0.0
+**Versi:** 2.0.0
 
-## Developer and Architecture Guide
-
-Karena sudah terlalu sering kita semua kebolak-balik antar project dan antar aplikasi, maka dibuatlah dokumentasi ini sebagai acuan developer untuk membangun, mengembangkan, dan (nantinya?) memelihara lab-sgg-client milik Laboratorium SUrvei Geodesi dan Geometri UPNVY.
+Aplikasi publik dan portal mahasiswa Laboratorium Survei Geodesi dan Geometri UPN "Veteran" Yogyakarta. Halaman publik dapat diakses tanpa akun; nilai dan peminjaman alat memerlukan login mahasiswa/asisten.
 
 ## Tech Stack
 
-lab_sgg-client dibangun berbasis React 19, Vite, Tailwind v4, dan TypeScript.
-| App | Version |
+| Komponen | Versi |
+|---|---|
 | React | 19.2.x |
 | Vite | 8.2.x |
-| TypeScript | ~6.0.2 (strict mode) |
+| TypeScript | ~6.0.2 |
 | React Router DOM | 7.18.x |
-| Tailwind CSS | v4.3.x |
+| Tailwind CSS | 4.3.x |
 
-Digunakan juga Radix UI components, `clsx`, dan `tailwind-merge`
+Pendukung: Radix UI, token Material Design, `clsx`, dan `tailwind-merge`.
 
-## Naming Convention
+## Fitur
 
-Konsistensi penamaan file penting banget nget agar struktur proyek tidak kacau balau ketika website ini semakin berkembang. Mohon untuk dipertahikan:
+### 1. Halaman Publik
 
-### 1. Penamaan *file* dan *directory*
+- **Beranda**: hero laboratorium, profil lab, daftar praktikum aktif, agenda jadwal, dan modal login.
+- **Pembelajaran/Akademik**: daftar praktikum, dosen pengampu, jadwal plug, dan materi kurikulum.
+- Navigasi samping dengan scroll-spy untuk berpindah bagian materi.
+- **Sewa Alat**: katalog alat yang dapat disewa, keranjang, jumlah unit, formulir penyewa, dan pengajuan tanpa akun.
+- Halaman **Riset** sudah disiapkan tetapi sengaja dinonaktifkan sampai konten siap.
 
-- React Components dan Pages menggunakan PascalCase (mis. ServiceCard.tsx, RequestDetailModal.tsx, ClientDashboard.tsx)
-- Custom Hooks menggunakan camelCase (mis. useAuthSession.ts, useRequestStatus.ts)
-- Utilities, services, dan file helper menggunakan kebab-case (mis. format-date.ts, api-client.ts, cn.ts)
-- Types dan interface pakai PascalCase (mis. SurveyRequest.ts, UserRole.ts)
+### 2. Autentikasi dan Akun
 
-### 2. Struktur component
+- Login mahasiswa/asisten memakai NIM dan password.
+- Token Sanctum disimpan di browser.
+- Route terlindungi untuk dashboard, nilai, alat, dan akun.
+- Halaman akun: informasi profil, NIM, surel, dan ubah password.
 
-Setiap komponen yang membutuhkan file terpisah disarankan menggunakan struktur berikut:
-    
-components/
-└── rich-text-editor/
-    ├── RichTextEditor.tsx
-    ├── EditorToolbar.tsx
-    └── useEditorState.ts
+### 3. Dashboard Mahasiswa
 
-## Version Control dan Git Convention
+- Profil pengguna.
+- Ringkasan nilai terbaru dari praktikum yang diikuti.
+- Status kelulusan dan tautan ke halaman nilai lengkap.
 
-Gunakan penamaan berikut agar riwayat versi, commit, dan branch jelas serta mudah dilacak demi hajat hidup orang banyak.
+### 4. Nilai
 
-### 1. Branch
+- Daftar praktikum yang diikuti beserta plug dan kelompok.
+- Detail nilai per praktikum:
+  - daftar pertemuan beserta parameter dan nilai,
+  - daftar ujian yang sudah berstatus selesai,
+  - komponen nilai ujian, nilai akhir, KKM, dan status kelulusan.
+- Nilai pertemuan baru tersedia setelah tanggal pertemuan melewati masa tunggu yang ditentukan backend.
+- Format tanggal dan nilai dibuat konsisten untuk tampilan mahasiswa.
 
-main/
-├── fix/
-├── feat/
-├── refractor/
-├── style/
-└── docs/
+### 5. Peminjaman Alat
 
-(ingyah kita tidak punya primary integration branch; semua langsung ke main)
+- Katalog alat dengan pencarian, filter ketersediaan, dan detail kondisi.
+- Keranjang peminjaman dengan pengaturan jumlah unit.
+- Formulir pengajuan: keperluan, praktikum terkait, rentang waktu, dan alat yang dipinjam.
+- Riwayat pengajuan beserta status menunggu/disetujui/ditolak.
+- Detail pengajuan dan alat.
 
-Di mana masing-masing <type> adalah:
+### 6. Sewa Alat
 
-1. fix: perbaikan *bug*
-2. feat: penambahan fitur baru
-3. refractor: restrukturisasi kode tanpa mengubah fungsionalitas
-4. style: perubahan UI atau styling (CSS, tailwind, MD3 tokens) tanpa mengubah logic
-5. docs: perubahan dokumentasi (README.md atau komentar di kode)
+- Katalog alat sewa beserta tarif per hari dan ketersediaan unit.
+- Keranjang sewa dengan langkah pengajuan.
+- Formulir data penyewa: nama, nomor HP, institusi, email, dan periode sewa.
+- Halaman konfirmasi setelah pengajuan berhasil.
+- Endpoint publik dibatasi rate limit di backend.
 
+### 7. UI dan Pengalaman Pengguna
 
-### 2. Commit message
+- Layout responsif untuk desktop dan mobile.
+- Tema terang/gelap.
+- Modal login, modal detail alat, drawer keranjang, dan komponen empty state/loading.
+- Notifikasi error global yang konsisten.
 
-Format penulisan commit adalah `<type>(<scope>): <short summary>`
+## Struktur Proyek
 
-- fix(client): resolve laout overflow on mobile viewport
-- feat(client): tambahan Radix select dropdown di formulir request alat
-- refractor(client): extract cn helper using clsx and tailwind-merge
-- style(client): update MD3 primary color tokens in tokens.css
-- docs: update git branching guidelines in README
+```text
+src/
+├── components/       # hero, profil lab, katalog, keranjang, modal, UI
+│   ├── nilai/
+│   └── ui/
+├── contexts/         # auth, keranjang, error
+├── hooks/            # scroll-spy dan helper UI
+├── layouts/          # layout publik/portal
+├── pages/            # Landing, Dashboard, Nilai, Alat, Sewa, Akun
+├── routes/           # protected route
+├── services/         # API public, auth, nilai, alat, peminjaman, sewa
+├── styles/           # token dan komponen
+└── utils/            # format nilai/tanggal, error, cn
+```
 
-## Quick Start for New Developers
+## Menjalankan
 
-Untuk bergabung mengembangkan dan maintain project web-lab-client ini:
+```bash
+npm install
+npm run dev
+```
 
-1. Clone repository
+Environment:
 
-`git clone https://github.com/roufindhra/web-lab-client.git`
-`cd web-lab-client/`
+```env
+VITE_API_URL=
+```
 
-2. Install dependencies
+Kosongkan untuk memakai proxy development ke backend; isi URL backend untuk deployment terpisah.
 
-`npm install`
+Perintah lain:
 
-3. Run development server
+```bash
+npm run build
+npm run preview
+npm run lint
+```
 
-`npm run dev`
+## Konvensi Pengembangan
+
+- Komponen dan halaman: `PascalCase`.
+- Hook: `camelCase`.
+- Service, util, helper: `kebab-case`.
+- Branch: `fix/`, `feat/`, `refactor/`, `style/`, `docs/`.
+- Commit: `<type>(<scope>): <short summary>`.
+
+## Catatan
+
+- Perhitungan nilai, ketersediaan alat, dan data akademik berasal dari API backend.
+- Halaman `/test` adalah halaman internal design system dan tidak ditampilkan di navigasi utama.
