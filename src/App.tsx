@@ -7,6 +7,8 @@ import Landing from '@/pages/Landing'
 import Dashboard from '@/pages/Dashboard'
 import AlatPage from '@/pages/Alat'
 import Pembelajaran from '@/pages/Pembelajaran'
+import Nilai from '@/pages/Nilai'
+import NilaiDetail from '@/pages/NilaiDetail'
 import SewaPage from '@/pages/Sewa'
 import Akun from '@/pages/Akun'
 
@@ -37,6 +39,8 @@ export default function App() {
           <Route element={<MainLayout />}>
             <Route path="dashboard" element={<ProtectedRoute roles={['mahasiswa', 'asisten']}><Dashboard /></ProtectedRoute>}/>
             <Route path="alat" element={<ProtectedRoute roles={['mahasiswa', 'asisten']}> <AlatPage /> </ProtectedRoute>}/>
+            <Route path="nilai" element={<ProtectedRoute roles={['mahasiswa', 'asisten']}><Nilai /></ProtectedRoute>}/>
+            <Route path="nilai/:slug" element={<ProtectedRoute roles={['mahasiswa', 'asisten']}><NilaiDetail /></ProtectedRoute>}/>
             <Route path="akun" element={<ProtectedRoute roles={['mahasiswa', 'asisten']}><Akun /></ProtectedRoute>}/>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
