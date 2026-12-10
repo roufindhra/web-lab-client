@@ -12,6 +12,7 @@ type MenuItem = NavItem & { authRequired?: boolean };
 const menuItems: MenuItem[] = [
   { label: "Beranda", path: "/" },
   { label: "Dashboard", path: "/dashboard", authRequired: true },
+  { label: "Nilai", path: "/nilai", authRequired: true },
   { label: "Peminjaman Alat", path: "/alat", authRequired: true },
   { label: "Sewa Alat", path: "/sewa" },
   { label: "Pembelajaran", path: "/akademik"},
