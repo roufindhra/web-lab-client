@@ -36,13 +36,13 @@ export default function MainLayout() {
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-surface">
-      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-surface px-4 pt-4 text-center font-semibold text-primary sm:flex-nowrap sm:text-left md:px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-start gap-x-3 bg-surface px-4 py-3 text-left font-semibold text-primary sm:gap-x-4 md:px-6 md:py-4">
         <img
           src="/logo_upn.png"
           alt="Logo UPN"
-          className="h-10 w-auto shrink-0 sm:h-14 lg:h-18"
+          className="h-11 w-auto shrink-0 sm:h-14 lg:h-16"
         />
-        <p className="min-w-0 text-[10px] leading-tight sm:text-xs lg:text-sm">
+        <p className="min-w-0 text-xs leading-snug tracking-wide sm:text-sm lg:text-base">
           PROGRAM STUDI TEKNIK GEOMATIKA <br />
           FAKULTAS TEKNOLOGI MINERAL <br />
           UPN "VETERAN" YOGYAKARTA
@@ -50,7 +50,7 @@ export default function MainLayout() {
         <img
           src="/blu-diktisaintek-1032.webp"
           alt="BLU DIKTISAINTEK"
-          className="h-10 w-auto shrink-0 sm:h-14 lg:h-18"
+          className="ml-1 hidden h-11 w-auto shrink-0 sm:ml-3 sm:block sm:h-14 lg:h-16"
         />
       </div>
       <Navbar
@@ -60,7 +60,7 @@ export default function MainLayout() {
         onOpenCart={openCart}
         user={
           isAuthenticated && user
-            ? { name: user.nama, role: user.role }
+            ? { name: user.nama }
             : undefined
         }
       />

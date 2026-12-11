@@ -17,7 +17,6 @@ interface NavbarProps {
   onOpenCart?: () => void;
   user?: {
     name: string;
-    role: string;
   };
 }
 
@@ -99,20 +98,44 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 w-full border-b border-gray-200 bg-surface shadow-xs">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <Link
-            to="/"
-            className="shrink-0 text-sm font-bold text-primary"
-            onClick={closeMobileMenu}
-          >
-            Lab SGG
-          </Link>
-
           {/* Menu desktop */}
           <div className="hidden items-center gap-1 lg:flex">
             {items.map((item) => (
               <ActiveLink key={item.path} {...item} />
             ))}
           </div>
+
+          {/* Tombol menu mobile (kiri) */}
+          <button
+            onClick={toggleMobileMenu}
+            className="flex h-11 w-11 items-center justify-center rounded-md text-surface-text hover:bg-surface-container focus:outline-none lg:hidden"
+            aria-label="Toggle navigation"
+            aria-expanded={open}
+            aria-controls="mobile-nav-menu"
+          >
+            <svg
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              {open ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
         </div>
 
         {/* Area kanan desktop */}
@@ -125,9 +148,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="hidden max-w-40 text-right sm:block">
                   <p className="truncate text-xs font-semibold text-surface-text">
                     {user.name}
-                  </p>
-                  <p className="text-[10px] capitalize text-gray-500">
-                    {user.role}
                   </p>
                 </div>
                 <Link to="/akun">
@@ -165,36 +185,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </Link>
           )}
-          <button
-            onClick={toggleMobileMenu}
-            className="flex h-11 w-11 items-center justify-center rounded-md text-surface-text hover:bg-surface-container focus:outline-none"
-            aria-label="Toggle navigation"
-            aria-expanded={open}
-            aria-controls="mobile-nav-menu"
-          >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              {open ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </button>
         </div>
       </nav>
 
@@ -222,9 +212,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-semibold text-surface-text">
                       {user.name}
-                    </p>
-                    <p className="text-[10px] capitalize text-gray-500">
-                      {user.role}
                     </p>
                   </div>
                   {onLogout && (
