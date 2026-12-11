@@ -99,14 +99,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 w-full border-b border-gray-200 bg-surface shadow-xs">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <Link
-            to="/"
-            className="shrink-0 text-sm font-bold text-primary"
-            onClick={closeMobileMenu}
-          >
-            Lab SGG
-          </Link>
-
           {/* Menu desktop */}
           <div className="hidden items-center gap-1 lg:flex">
             {items.map((item) => (
