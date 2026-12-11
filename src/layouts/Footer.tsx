@@ -30,8 +30,8 @@ const Footer: React.FC<FooterProps> = ({ companyName, variant = 'default' }) => 
   if (variant === 'landing') {
     return (
       <footer className="bg-navy text-white">
-        <div className="mx-auto max-w-6xl px-4 py-10">
-          <p className="font-semibold">{companyName}</p>
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+          <p className="break-words font-semibold">{companyName}</p>
           <div className="mt-4">
             <KontakLab />
           </div>

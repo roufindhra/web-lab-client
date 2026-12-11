@@ -50,8 +50,8 @@ export default function Pembelajaran() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-navy">Pembelajaran</h1>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
+      <h1 className="text-2xl font-bold text-navy sm:text-3xl">Pembelajaran</h1>
       <p className="mt-2 text-gray-600">
         Praktikum, dosen pengampu, jadwal, dan susunan materi yang diajarkan di Lab SGG.
       </p>
@@ -152,8 +152,8 @@ function PraktikumSection({ praktikum, zebra }: { praktikum: AkademikPraktikum; 
   const slug = praktikum.slug
 
   return (
-    <section id={slug} className={`scroll-mt-24 rounded-xl p-6 md:p-8 ${zebra ? 'bg-gray-50' : ''}`}>
-      <h2 className="text-2xl font-bold text-navy md:text-3xl">{praktikum.label}</h2>
+    <section id={slug} className={`scroll-mt-24 rounded-xl p-4 sm:p-6 md:p-8 ${zebra ? 'bg-gray-50' : ''}`}>
+      <h2 className="break-words text-2xl font-bold text-navy md:text-3xl">{praktikum.label}</h2>
       <span className="mt-2 inline-block rounded-full bg-navy/5 px-3 py-1 text-xs font-medium text-navy">
         Semester {praktikum.semester}
       </span>
@@ -165,7 +165,7 @@ function PraktikumSection({ praktikum, zebra }: { praktikum: AkademikPraktikum; 
       {praktikum.dosen.length > 0 ? (
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {praktikum.dosen.map((nama) => (
-            <li key={nama} className="text-sm text-gray-700">
+            <li key={nama} className="break-words text-sm text-gray-700">
               {nama}
             </li>
           ))}
@@ -179,8 +179,8 @@ function PraktikumSection({ praktikum, zebra }: { praktikum: AkademikPraktikum; 
         Jadwal Tersedia
       </h3>
       {praktikum.jadwal.length > 0 ? (
-        <div className="mt-3 overflow-hidden rounded-lg border border-gray-200 bg-white">
-          <table className="w-full text-center text-sm">
+        <div className="mt-3 overflow-x-auto rounded-lg border border-gray-200 bg-white">
+          <table className="w-full min-w-[420px] text-center text-sm">
             <thead className="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
                 <th className="px-4 py-2 text-center font-semibold">Plug</th>
@@ -221,7 +221,7 @@ function PraktikumSection({ praktikum, zebra }: { praktikum: AkademikPraktikum; 
                 {materi.materi_id}. {materi.materi_nama}
               </h4>
               <div
-                className="prose prose-sm mt-2 max-w-none text-gray-700"
+                className="prose prose-sm mt-2 max-w-none break-words text-gray-700 sm:prose-base [&_img]:h-auto [&_img]:max-w-full [&_pre]:overflow-x-auto [&_table]:block [&_table]:overflow-x-auto"
                 dangerouslySetInnerHTML={{ __html: materi.deskripsi }}
               />
             </article>

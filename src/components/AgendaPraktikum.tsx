@@ -19,8 +19,8 @@ export default function AgendaPraktikum({ agenda }: AgendaPraktikumProps) {
 
   return (
     <section className="bg-surface-accent">
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold text-navy">Agenda Praktikum</h2>
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+        <h2 className="text-2xl font-bold text-navy sm:text-3xl">Agenda Praktikum</h2>
         <p className="mt-2 text-gray-600">
           Jadwal mingguan kegiatan praktikum di laboratorium.
         </p>

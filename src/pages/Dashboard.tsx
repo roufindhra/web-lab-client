@@ -11,7 +11,7 @@ export default function Dashboard() {
   const { user } = useAuth()
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16">
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:py-16">
       <h1 className="text-2xl font-bold">Dashboard</h1>
       {user && (
         <div className="mt-6 rounded-lg border bg-white p-6">

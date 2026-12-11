@@ -6,6 +6,7 @@ import { useSewaCart } from '@/contexts/SewaCartContext'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { QuantityStepper } from '@/components/ui/QuantityStepper'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import PeminjamanFormModal from './PeminjamanFormModal'
 
 interface Props {
@@ -33,6 +34,8 @@ export default function CartDrawer({ onClose }: Props) {
   const { pathname } = useLocation()
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false)
 
+  useBodyScrollLock(true)
+
   const totalItems = (isAuthenticated ? peminjamanItems.length : 0) + sewaItems.length
 
   const goToSewa = () => {
@@ -47,8 +50,11 @@ export default function CartDrawer({ onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 bg-black/50" onClick={onClose}>
       <div
-        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-surface shadow-xl"
+        className="absolute right-0 top-0 flex h-[100dvh] w-full max-w-md flex-col bg-surface pb-[env(safe-area-inset-bottom)] shadow-xl"
         onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Keranjang"
       >
         <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
           <div className="flex items-center gap-2">
@@ -59,7 +65,7 @@ export default function CartDrawer({ onClose }: Props) {
           </div>
           <button
             onClick={onClose}
-            className="rounded-md p-1.5 text-gray-500 transition-colors hover:bg-surface-container"
+            className="flex h-10 w-10 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-surface-container"
             aria-label="Tutup keranjang"
           >
             ✕
