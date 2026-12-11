@@ -1,7 +1,7 @@
 # Lab SGG Client — Situs Publik dan Portal Mahasiswa
 
 **Proyek:** Lab SGG Client
-**Versi:** 2.0.0
+**Versi:** 2.1.0
 
 Aplikasi publik dan portal mahasiswa Laboratorium Survei Geodesi dan Geometri UPN "Veteran" Yogyakarta. Halaman publik dapat diakses tanpa akun; nilai dan peminjaman alat memerlukan login mahasiswa/asisten.
 
