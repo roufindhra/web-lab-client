@@ -39,7 +39,7 @@ export const Select: React.FC<CustomSelectProps> = ({
       >
         <SelectPrimitive.Trigger
           className={cn(
-            "flex h-10 w-full items-center justify-between rounded-md border border-gray-300 bg-surface-container px-3 py-2 text-sm text-surface-text placeholder:text-gray-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-10 w-full items-center justify-between rounded-md border border-gray-300 bg-surface-container px-3 py-2 text-base text-surface-text placeholder:text-gray-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm",
             error && "border-red-500 focus:border-red-500 focus:ring-red-500",
             className,
           )}

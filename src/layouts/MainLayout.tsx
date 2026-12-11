@@ -35,15 +35,23 @@ export default function MainLayout() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface">
-      <div className="sticky mx-auto max-w-7xl w-full px-4 md:px-6 pt-4 text-left font-semibold text-primary flex items-center gap-4 bg-surface">
-        <img src="/logo_upn.png" alt="Logo UPN" className="h-18 w-auto" /> 
-          <p>
-            PROGRAM STUDI TEKNIK GEOMATIKA <br />
-            FAKULTAS TEKNOLOGI MINERAL <br />
-            UPN "VETERAN" YOGYAKARTA
-          </p>
-        <img src="/blu-diktisaintek-1032.webp" alt="BLU DIKTISAINTEK" className="h-18 w-auto" /> 
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-surface">
+      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-surface px-4 pt-4 text-center font-semibold text-primary sm:flex-nowrap sm:text-left md:px-6">
+        <img
+          src="/logo_upn.png"
+          alt="Logo UPN"
+          className="h-10 w-auto shrink-0 sm:h-14 lg:h-18"
+        />
+        <p className="min-w-0 text-[10px] leading-tight sm:text-xs lg:text-sm">
+          PROGRAM STUDI TEKNIK GEOMATIKA <br />
+          FAKULTAS TEKNOLOGI MINERAL <br />
+          UPN "VETERAN" YOGYAKARTA
+        </p>
+        <img
+          src="/blu-diktisaintek-1032.webp"
+          alt="BLU DIKTISAINTEK"
+          className="h-10 w-auto shrink-0 sm:h-14 lg:h-18"
+        />
       </div>
       <Navbar
         items={visibleMenuItems}

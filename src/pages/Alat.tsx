@@ -176,6 +176,20 @@ export default function AlatPage() {
     setStatusFilter('semua')
   }
 
+  const toggleAlat = (alat: Alat) => {
+    if (inCartQty.has(alat.id)) {
+      removeItem(alat.id)
+      return
+    }
+    if (alat.ketersediaan !== 'tersedia') return
+    addItem({
+      alat_id: alat.id,
+      nama_alat: alat.nama_alat,
+      inventaris: alat.inventaris,
+      max_jumlah: alat.jumlah,
+    })
+  }
+
   const handleCheckoutSuccess = () => {
     clear()
     setIsCheckoutOpen(false)
@@ -184,8 +198,8 @@ export default function AlatPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold text-surface-text">Peminjaman Alat</h1>
           <p className="mt-1 max-w-2xl text-sm text-gray-500">
             Halo {user?.nama}, pilih alat yang kamu butuhkan lalu ajukan peminjaman. Pengajuan harus
@@ -199,7 +213,7 @@ export default function AlatPage() {
         </div>
         <a
           href="#riwayat"
-          className="rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-surface-container"
+          className="inline-flex w-full items-center justify-center rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-surface-container sm:w-auto"
         >
           Riwayat Pengajuan
         </a>
@@ -229,7 +243,7 @@ export default function AlatPage() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Cari nama alat, inventaris, merk, atau tipe..."
                 aria-label="Cari alat"
-                className="w-full rounded-md border border-gray-300 py-2 pl-9 pr-9 text-sm text-surface-text placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full rounded-md border border-gray-300 py-2 pl-9 pr-9 text-base text-surface-text placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm"
               />
               {query !== '' && (
                 <button
@@ -312,7 +326,7 @@ export default function AlatPage() {
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-surface-text">{grup.nama_alat}</span>
+                          <span className="break-words font-semibold text-surface-text">{grup.nama_alat}</span>
                           <span
                             className={cn(
                               'rounded-full px-2 py-0.5 text-[11px] font-semibold',
@@ -351,8 +365,55 @@ export default function AlatPage() {
 
                     {isExpanded && (
                       <div className="border-t border-gray-100 bg-surface-container/40">
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-left text-sm">
+                        {/* Tampilan mobile: kartu per unit */}
+                        <ul className="divide-y divide-gray-100 md:hidden">
+                          {grup.items.map((alat) => {
+                            const cartQty = inCartQty.get(alat.id) ?? 0
+                            const sudahDiKeranjang = cartQty > 0
+
+                            return (
+                              <li key={alat.id} className="space-y-3 p-4">
+                                <div className="flex items-start justify-between gap-3">
+                                  <div className="min-w-0">
+                                    <p className="break-words text-sm font-medium text-surface-text">
+                                      {alat.nama_alat}
+                                    </p>
+                                    <p className="mt-0.5 break-words text-xs text-gray-500">
+                                      {alat.merk} {alat.tipe}
+                                    </p>
+                                    <p className="mt-1 font-mono text-xs text-gray-700">
+                                      {alat.inventaris}
+                                    </p>
+                                  </div>
+                                  <span
+                                    className={cn(
+                                      'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold',
+                                      KETERSEDIAAN_BADGE_CLASSES[alat.ketersediaan] ??
+                                        'bg-gray-100 text-gray-800',
+                                    )}
+                                  >
+                                    {KETERSEDIAAN_LABELS[alat.ketersediaan] ?? alat.ketersediaan}
+                                  </span>
+                                </div>
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+                                  <span>Kondisi: {kondisiRingkas(alat) || '-'}</span>
+                                  <span className="text-gray-400">dari {alat.jumlah} unit</span>
+                                </div>
+                                <UnitActions
+                                  alat={alat}
+                                  inCart={sudahDiKeranjang}
+                                  onDetail={() => setDetailTarget(alat)}
+                                  onToggle={() => toggleAlat(alat)}
+                                  fullWidth
+                                />
+                              </li>
+                            )
+                          })}
+                        </ul>
+
+                        {/* Tampilan desktop: tabel */}
+                        <div className="hidden overflow-x-auto md:block">
+                          <table className="w-full min-w-[680px] text-left text-sm">
                             <thead className="bg-surface-container text-[11px] uppercase tracking-wider text-gray-500">
                               <tr>
                                 <th className="px-4 py-2.5 font-semibold">Inventaris</th>
@@ -366,7 +427,6 @@ export default function AlatPage() {
                               {grup.items.map((alat) => {
                                 const cartQty = inCartQty.get(alat.id) ?? 0
                                 const sudahDiKeranjang = cartQty > 0
-                                const tidakTersedia = alat.ketersediaan !== 'tersedia'
 
                                 return (
                                   <tr key={alat.id} className="transition-colors hover:bg-surface-accent/20">
@@ -395,74 +455,12 @@ export default function AlatPage() {
                                       {kondisiRingkas(alat) || '-'}
                                     </td>
                                     <td className="px-4 py-3">
-                                      <div className="flex items-center justify-end gap-2">
-                                        <button
-                                          type="button"
-                                          onClick={() => setDetailTarget(alat)}
-                                          className="whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:bg-surface-container"
-                                        >
-                                          Detail
-                                        </button>
-                                        <Button
-                                          size="sm"
-                                          variant={sudahDiKeranjang ? 'outline' : 'primary'}
-                                          onClick={() => {
-                                            if (sudahDiKeranjang) {
-                                              removeItem(alat.id)
-                                              return
-                                            }
-                                            addItem({
-                                              alat_id: alat.id,
-                                              nama_alat: alat.nama_alat,
-                                              inventaris: alat.inventaris,
-                                              max_jumlah: alat.jumlah,
-                                            })
-                                          }}
-                                          disabled={!sudahDiKeranjang && tidakTersedia}
-                                          aria-label={
-                                            sudahDiKeranjang
-                                              ? 'Batalkan dari keranjang'
-                                              : tidakTersedia
-                                                ? 'Alat tidak tersedia'
-                                                : 'Tambah ke keranjang'
-                                          }
-                                          title={
-                                            sudahDiKeranjang
-                                              ? 'Batalkan dari keranjang'
-                                              : tidakTersedia
-                                                ? 'Alat tidak tersedia'
-                                                : 'Tambah ke keranjang'
-                                          }
-                                          className="gap-1 whitespace-nowrap"
-                                        >
-                                          {sudahDiKeranjang ? (
-                                            <>
-                                              <svg
-                                                className="h-3.5 w-3.5"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                stroke="currentColor"
-                                                aria-hidden="true"
-                                              >
-                                                <path
-                                                  strokeLinecap="round"
-                                                  strokeLinejoin="round"
-                                                  strokeWidth={2.5}
-                                                  d="M5 13l4 4L19 7"
-                                                />
-                                              </svg>
-                                              <CartIcon />
-                                            </>
-                                          ) : (
-                                            <>
-                                              <span className="text-sm leading-none" aria-hidden="true">
-                                                +
-                                              </span>
-                                              <CartIcon />
-                                            </>
-                                          )}
-                                        </Button>
-                                      </div>
+                                      <UnitActions
+                                        alat={alat}
+                                        inCart={sudahDiKeranjang}
+                                        onDetail={() => setDetailTarget(alat)}
+                                        onToggle={() => toggleAlat(alat)}
+                                      />
                                     </td>
                                   </tr>
                                 )
@@ -561,8 +559,60 @@ export default function AlatPage() {
         </div>
 
         <div className="mt-3 overflow-hidden rounded-xl border border-gray-200 bg-surface shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+          {/* Tampilan mobile: kartu per pengajuan */}
+          <div className="divide-y divide-gray-100 md:hidden">
+            {isLoading ? (
+              <div className="space-y-3 p-4">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <div key={index} className="h-20 animate-pulse rounded-lg bg-gray-100" />
+                ))}
+              </div>
+            ) : peminjamanList.length === 0 ? (
+              <EmptyState
+                title="Belum ada pengajuan"
+                description="Pengajuan peminjaman alat yang kamu kirim akan muncul di sini."
+                className="py-10"
+              />
+            ) : (
+              peminjamanList.map((peminjaman) => (
+                <div key={peminjaman.id} className="space-y-3 p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-xs text-gray-500">
+                        {formatWaktu(peminjaman.dibuat_pada)}
+                      </p>
+                      <p className="mt-1 break-words text-sm font-medium text-surface-text">
+                        {peminjaman.keperluan_label}
+                      </p>
+                      {peminjaman.praktikum_slug && (
+                        <p className="break-words text-xs text-gray-500">
+                          {peminjaman.praktikum_slug}
+                        </p>
+                      )}
+                    </div>
+                    <StatusBadge status={peminjaman.status} />
+                  </div>
+
+                  <ul className="space-y-1 text-sm text-gray-600">
+                    {peminjaman.items.map((item) => (
+                      <li key={item.id} className="break-words">
+                        <span className="font-mono text-xs">{item.inventaris}</span>{" "}
+                        {item.nama_alat ?? '-'} ×{item.jumlah}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div>
+                    <StatusNotes peminjaman={peminjaman} />
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Tampilan desktop: tabel */}
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="bg-surface-container text-[11px] uppercase tracking-wider text-gray-500">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Diajukan</th>
@@ -607,29 +657,8 @@ export default function AlatPage() {
                         </ul>
                       </td>
                       <td className="px-4 py-3">
-                        <span
-                          className={cn(
-                            'whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium',
-                            STATUS_BADGE_CLASSES[peminjaman.status],
-                          )}
-                        >
-                          {STATUS_LABELS[peminjaman.status]}
-                        </span>
-                        {peminjaman.status === 'ditolak' && peminjaman.catatan && (
-                          <span className="mt-1 block text-xs text-rose-600">
-                            Alasan: {peminjaman.catatan}
-                          </span>
-                        )}
-                        {peminjaman.status === 'disetujui' && peminjaman.returned_at === null && (
-                          <span className="mt-1 block text-xs text-gray-500">
-                            Ambil alat di lab, lalu kembalikan setelah selesai.
-                          </span>
-                        )}
-                        {peminjaman.returned_at !== null && (
-                          <span className="mt-1 block text-xs text-gray-500">
-                            Dikembalikan {formatWaktu(peminjaman.returned_at)}
-                          </span>
-                        )}
+                        <StatusBadge status={peminjaman.status} />
+                        <StatusNotes peminjaman={peminjaman} />
                       </td>
                     </tr>
                   ))
@@ -653,6 +682,120 @@ export default function AlatPage() {
         />
       )}
     </div>
+  )
+}
+
+function UnitActions({
+  alat,
+  inCart,
+  onDetail,
+  onToggle,
+  fullWidth = false,
+}: {
+  alat: Alat
+  inCart: boolean
+  onDetail: () => void
+  onToggle: () => void
+  fullWidth?: boolean
+}) {
+  const tidakTersedia = alat.ketersediaan !== 'tersedia'
+
+  return (
+    <div className={cn('flex items-center gap-2', fullWidth ? 'w-full' : 'justify-end')}>
+      <button
+        type="button"
+        onClick={onDetail}
+        className={cn(
+          'min-h-10 whitespace-nowrap rounded-md border border-gray-300 px-2.5 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:bg-surface-container',
+          fullWidth && 'flex-1',
+        )}
+      >
+        Detail
+      </button>
+      <Button
+        size="sm"
+        variant={inCart ? 'outline' : 'primary'}
+        onClick={onToggle}
+        disabled={!inCart && tidakTersedia}
+        aria-label={
+          inCart
+            ? 'Batalkan dari keranjang'
+            : tidakTersedia
+              ? 'Alat tidak tersedia'
+              : 'Tambah ke keranjang'
+        }
+        title={
+          inCart
+            ? 'Batalkan dari keranjang'
+            : tidakTersedia
+              ? 'Alat tidak tersedia'
+              : 'Tambah ke keranjang'
+        }
+        className={cn('min-h-10 gap-1 whitespace-nowrap', fullWidth && 'flex-1')}
+      >
+        {inCart ? (
+          <>
+            <svg
+              className="h-3.5 w-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2.5}
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <CartIcon />
+          </>
+        ) : (
+          <>
+            <span className="text-sm leading-none" aria-hidden="true">
+              +
+            </span>
+            <CartIcon />
+          </>
+        )}
+      </Button>
+    </div>
+  )
+}
+
+function StatusBadge({ status }: { status: Peminjaman['status'] }) {
+  return (
+    <span
+      className={cn(
+        'whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium',
+        STATUS_BADGE_CLASSES[status],
+      )}
+    >
+      {STATUS_LABELS[status]}
+    </span>
+  )
+}
+
+function StatusNotes({ peminjaman }: { peminjaman: Peminjaman }) {
+  return (
+    <>
+      {peminjaman.status === 'ditolak' && peminjaman.catatan && (
+        <span className="mt-1 block break-words text-xs text-rose-600">
+          Alasan: {peminjaman.catatan}
+        </span>
+      )}
+      {peminjaman.status === 'disetujui' && peminjaman.returned_at === null && (
+        <span className="mt-1 block text-xs text-gray-500">
+          Ambil alat di lab, lalu kembalikan setelah selesai.
+        </span>
+      )}
+      {peminjaman.returned_at !== null && (
+        <span className="mt-1 block text-xs text-gray-500">
+          Dikembalikan {formatWaktu(peminjaman.returned_at)}
+        </span>
+      )}
+    </>
   )
 }
 
@@ -691,7 +834,7 @@ interface PaginationProps {
 
 function Pagination({ page, meta, onChange }: PaginationProps) {
   return (
-    <div className="mt-4 flex items-center justify-end gap-2 text-sm text-gray-600">
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-gray-600 sm:justify-end">
       <button
         type="button"
         disabled={page <= 1}

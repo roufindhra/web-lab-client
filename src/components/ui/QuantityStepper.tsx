@@ -29,7 +29,7 @@ export function QuantityStepper({
         onClick={() => onChange(value - 1)}
         disabled={value <= min}
         aria-label={`Kurangi ${label.toLowerCase()}`}
-        className="flex h-8 w-8 items-center justify-center text-base text-gray-600 transition-colors hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex h-10 w-10 items-center justify-center text-base text-gray-600 transition-colors hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-40"
       >
         −
       </button>
@@ -43,14 +43,14 @@ export function QuantityStepper({
           if (!Number.isNaN(next)) onChange(next);
         }}
         aria-label={label}
-        className="h-8 w-11 border-x border-gray-300 bg-surface text-center text-sm text-surface-text focus:outline-none focus:ring-1 focus:ring-inset focus:ring-primary"
+        className="h-10 w-12 border-x border-gray-300 bg-surface text-center text-base text-surface-text focus:outline-none focus:ring-1 focus:ring-inset focus:ring-primary sm:text-sm"
       />
       <button
         type="button"
         onClick={() => onChange(value + 1)}
         disabled={value >= max}
         aria-label={`Tambah ${label.toLowerCase()}`}
-        className="flex h-8 w-8 items-center justify-center text-base text-gray-600 transition-colors hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex h-10 w-10 items-center justify-center text-base text-gray-600 transition-colors hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-40"
       >
         +
       </button>

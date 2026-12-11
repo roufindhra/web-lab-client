@@ -1,6 +1,7 @@
 import { type Alat, type KetersediaanStatus } from '@/services'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 
 const KETERSEDIAAN_LABELS: Record<KetersediaanStatus, string> = {
   tersedia: 'Tersedia',
@@ -36,15 +37,20 @@ interface Props {
 export default function AlatDetailModal({ alat, onClose }: Props) {
   let unitCounter = 0
 
+  useBodyScrollLock(true)
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
       <div
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl bg-surface p-6 shadow-xl"
+        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-xl bg-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl sm:p-6"
         onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="alat-detail-title"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold text-surface-text">{alat.nama_alat}</h2>
+            <h2 id="alat-detail-title" className="break-words text-lg font-bold text-surface-text">{alat.nama_alat}</h2>
             <p className="text-sm text-gray-500">
               {alat.merk} {alat.tipe}
             </p>

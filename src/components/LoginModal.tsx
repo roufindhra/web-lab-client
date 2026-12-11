@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { getFormErrorMessages } from '@/utils/errors'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 
 interface LoginModalProps {
   open: boolean
@@ -15,6 +16,17 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useBodyScrollLock(open)
+
+  useEffect(() => {
+    if (!open) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [open, onClose])
 
   const handleClose = () => {
     setNim('')
@@ -49,16 +61,19 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
       onClick={handleClose}
     >
       <section
-        className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl"
+        className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-xl bg-white p-5 shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="login-modal-title"
       >
         <div className="flex items-start justify-between">
-          <h2 className="text-2xl font-bold text-navy">Login Mahasiswa</h2>
+          <h2 id="login-modal-title" className="text-xl font-bold text-navy sm:text-2xl">Login Mahasiswa</h2>
           <button
             type="button"
             onClick={handleClose}
             aria-label="Tutup"
-            className="rounded-full p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +99,7 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
               value={nim}
               onChange={(e) => setNim(e.target.value)}
               required
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900"
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-gray-900 sm:text-sm"
             />
           </div>
           <div>
@@ -97,7 +112,7 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900"
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-gray-900 sm:text-sm"
             />
           </div>
           {error && <p className="text-sm text-red-600">{error}</p>}

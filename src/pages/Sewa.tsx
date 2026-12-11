@@ -129,8 +129,8 @@ export default function SewaPage() {
 
   if (sukses) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16">
-        <div className="rounded-xl border border-gray-200 bg-surface p-8 text-center shadow-sm">
+      <div className="mx-auto max-w-2xl px-4 py-10 sm:py-16">
+        <div className="rounded-xl border border-gray-200 bg-surface p-5 text-center shadow-sm sm:p-8">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
             <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -143,13 +143,13 @@ export default function SewaPage() {
           </p>
 
           <dl className="mt-6 divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-surface-container/50 text-left text-sm">
-            <div className="flex items-center justify-between gap-4 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <dt className="text-gray-500">Nomor Pengajuan</dt>
-              <dd className="font-mono font-semibold text-surface-text">#{sukses.id}</dd>
+              <dd className="break-words font-mono font-semibold text-surface-text">#{sukses.id}</dd>
             </div>
-            <div className="flex items-center justify-between gap-4 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <dt className="text-gray-500">Estimasi Biaya Sewa</dt>
-              <dd className="font-bold text-surface-text">{formatRupiah(sukses.totalEstimasi)}</dd>
+              <dd className="break-words font-bold text-surface-text">{formatRupiah(sukses.totalEstimasi)}</dd>
             </div>
           </dl>
 
@@ -230,13 +230,13 @@ export default function SewaPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="font-semibold text-surface-text">{alat.nama_alat}</p>
+                        <p className="break-words font-semibold text-surface-text">{alat.nama_alat}</p>
                         <p className="mt-1 text-xs text-gray-500">
                           {alat.jumlah_tersedia}/{alat.jumlah_unit} unit tersedia
                         </p>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="text-sm font-bold text-surface-text">
+                        <p className="break-words text-sm font-bold text-surface-text">
                           {formatRupiah(alat.tarif_per_hari)}
                         </p>
                         <p className="text-[10px] text-gray-500">per hari</p>
@@ -433,7 +433,7 @@ export default function SewaPage() {
 
               <section className="border-t border-gray-100 pt-5">
                 <SectionHeading step={3} title="Jadwal Sewa" />
-                <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label htmlFor="sewa-pinjam" className="text-xs font-semibold text-surface-text">
                       Tgl Pinjam <span className="text-rose-500">*</span>

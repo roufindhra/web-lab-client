@@ -16,7 +16,7 @@ export default function Akun() {
   const { user } = useAuth()
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 p-4 md:p-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-10 sm:px-6 sm:py-12">
       <div>
         <h1 className="text-xl font-bold text-surface-text">Pengaturan Akun</h1>
         <p className="text-xs text-gray-500">

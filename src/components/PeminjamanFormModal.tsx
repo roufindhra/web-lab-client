@@ -3,6 +3,7 @@ import { peminjamanService, type PeminjamanOptions } from '@/services'
 import { getFormErrorMessages } from '@/utils/errors'
 import { useCart } from '@/contexts/CartContext'
 import { Button } from '@/components/ui/Button'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 
 interface Props {
   onClose: () => void
@@ -16,6 +17,8 @@ export default function PeminjamanFormModal({ onClose, onSuccess }: Props) {
   const [praktikumSlug, setPraktikumSlug] = useState('')
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  useBodyScrollLock(true)
 
   useEffect(() => {
     peminjamanService
@@ -57,17 +60,20 @@ export default function PeminjamanFormModal({ onClose, onSuccess }: Props) {
   }
 
   const selectClass =
-    'mt-1 w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-sm text-surface-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary'
+    'mt-1 w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-base text-surface-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm'
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
       <div
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl bg-surface p-6 shadow-xl"
+        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-xl bg-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl sm:p-6"
         onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="peminjaman-form-title"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-surface-text">Ajukan Peminjaman Alat</h2>
+            <h2 id="peminjaman-form-title" className="text-lg font-bold text-surface-text">Ajukan Peminjaman Alat</h2>
             <p className="mt-1 text-xs text-gray-500">
               Pengajuan akan diperiksa oleh laboran. Statusnya bisa kamu lihat pada riwayat pengajuan.
             </p>
@@ -149,11 +155,11 @@ export default function PeminjamanFormModal({ onClose, onSuccess }: Props) {
           </div>
         )}
 
-        <div className="mt-6 flex justify-end gap-2">
-          <Button variant="outline" onClick={onClose}>
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button variant="outline" onClick={onClose} className="w-full sm:w-auto">
             Batal
           </Button>
-          <Button onClick={() => void handleSubmit()} disabled={!isFormValid || isSaving}>
+          <Button onClick={() => void handleSubmit()} disabled={!isFormValid || isSaving} className="w-full sm:w-auto">
             {isSaving ? 'Mengirim...' : 'Kirim Pengajuan'}
           </Button>
         </div>
