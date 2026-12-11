@@ -42,7 +42,7 @@ export default function MainLayout() {
           alt="Logo UPN"
           className="h-11 w-auto shrink-0 sm:h-14 lg:h-16"
         />
-        <p className="min-w-0 text-[11px] leading-snug tracking-wide sm:text-sm lg:text-base">
+        <p className="min-w-0 text-xs leading-snug tracking-wide sm:text-sm lg:text-base">
           PROGRAM STUDI TEKNIK GEOMATIKA <br />
           FAKULTAS TEKNOLOGI MINERAL <br />
           UPN "VETERAN" YOGYAKARTA
@@ -50,7 +50,7 @@ export default function MainLayout() {
         <img
           src="/blu-diktisaintek-1032.webp"
           alt="BLU DIKTISAINTEK"
-          className="ml-1 h-11 w-auto shrink-0 sm:ml-3 sm:h-14 lg:h-16"
+          className="ml-1 hidden h-11 w-auto shrink-0 sm:ml-3 sm:block sm:h-14 lg:h-16"
         />
       </div>
       <Navbar

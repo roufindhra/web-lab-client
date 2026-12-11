@@ -105,6 +105,38 @@ export const Navbar: React.FC<NavbarProps> = ({
               <ActiveLink key={item.path} {...item} />
             ))}
           </div>
+
+          {/* Tombol menu mobile (kiri) */}
+          <button
+            onClick={toggleMobileMenu}
+            className="flex h-11 w-11 items-center justify-center rounded-md text-surface-text hover:bg-surface-container focus:outline-none lg:hidden"
+            aria-label="Toggle navigation"
+            aria-expanded={open}
+            aria-controls="mobile-nav-menu"
+          >
+            <svg
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              {open ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
         </div>
 
         {/* Area kanan desktop */}
@@ -157,36 +189,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </Link>
           )}
-          <button
-            onClick={toggleMobileMenu}
-            className="flex h-11 w-11 items-center justify-center rounded-md text-surface-text hover:bg-surface-container focus:outline-none"
-            aria-label="Toggle navigation"
-            aria-expanded={open}
-            aria-controls="mobile-nav-menu"
-          >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              {open ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </button>
         </div>
       </nav>
 
