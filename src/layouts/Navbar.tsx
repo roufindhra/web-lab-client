@@ -17,7 +17,6 @@ interface NavbarProps {
   onOpenCart?: () => void;
   user?: {
     name: string;
-    role: string;
   };
 }
 
@@ -150,9 +149,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <p className="truncate text-xs font-semibold text-surface-text">
                     {user.name}
                   </p>
-                  <p className="text-[10px] capitalize text-gray-500">
-                    {user.role}
-                  </p>
                 </div>
                 <Link to="/akun">
                   <Button variant="outline" size="sm">
@@ -216,9 +212,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-semibold text-surface-text">
                       {user.name}
-                    </p>
-                    <p className="text-[10px] capitalize text-gray-500">
-                      {user.role}
                     </p>
                   </div>
                   {onLogout && (

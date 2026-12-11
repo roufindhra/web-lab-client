@@ -60,7 +60,7 @@ export default function MainLayout() {
         onOpenCart={openCart}
         user={
           isAuthenticated && user
-            ? { name: user.nama, role: user.role }
+            ? { name: user.nama }
             : undefined
         }
       />
